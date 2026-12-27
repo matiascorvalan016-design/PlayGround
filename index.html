@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171915" />
+  <title>Yunque & Bruma — Forja Serena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Yunque y Bruma inicio"><span class="brand-mark">✦</span><span>YUNQUE <i>&</i> BRUMA</span></a>
+      <div class="top-note"><span class="live-dot"></span> TALLER ABIERTO <span class="top-divider">·</span> DÍA 04</div>
+      <div class="wallet"><span class="coin">◉</span><strong id="coins">180</strong><span>coronas</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div><div class="eyebrow"><span>✧</span> TU TALLER, TU RITMO</div><h1>El arte de dar<br><em>forma al fuego.</em></h1><p>Un respiro, un golpe, una chispa. Forja algo que cuente tu historia.</p></div>
+        <div class="intro-right"><div class="weather">☁ &nbsp; NIEBLA SUAVE <span>·</span> 18°</div><div class="quote">“El metal recuerda cada mano que lo toca.”<small>— Maestra Eira</small></div></div>
+      </section>
+
+      <section class="workbench">
+        <aside class="sidebar">
+          <div class="section-label">TU PROCESO <span>01 — 05</span></div>
+          <nav class="steps" aria-label="Etapas de forja">
+            <button class="step active" data-step="0"><span class="step-icon">⌂</span><span><b>Almacén</b><small>Elige tus materiales</small></span><span class="step-num">01</span></button>
+            <button class="step" data-step="1"><span class="step-icon">♨</span><span><b>Fundición</b><small>Templa el mineral</small></span><span class="step-num">02</span></button>
+            <button class="step" data-step="2"><span class="step-icon">⚒</span><span><b>Forja</b><small>Encuentra el ritmo</small></span><span class="step-num">03</span></button>
+            <button class="step" data-step="3"><span class="step-icon">◈</span><span><b>Temple</b><small>Agua y equilibrio</small></span><span class="step-num">04</span></button>
+            <button class="step" data-step="4"><span class="step-icon">✧</span><span><b>Encantamiento</b><small>Despierta su esencia</small></span><span class="step-num">05</span></button>
+          </nav>
+          <div class="journal"><div class="journal-icon">✎</div><div><b>Diario del taller</b><p id="journalText">Elige un mineral para comenzar tu próxima obra.</p></div></div>
+          <div class="sound-toggle"><span>Ambiente de taller</span><button id="soundBtn" class="switch" aria-label="Activar sonido"><span></span></button></div>
+        </aside>
+
+        <section class="stage" id="stage">
+          <div class="stage-head"><div><div class="eyebrow" id="stageKicker">EL COMIENZO</div><h2 id="stageTitle">Almacén de materiales</h2></div><div class="stage-tag"><span class="live-dot"></span> SIN PRISA</div></div>
+          <div class="scene" id="scene">
+            <div class="scene-glow"></div><div class="scene-window"><span>✦</span><i></i></div>
+            <div class="shelf shelf-back"><div class="jar">◌</div><div class="jar">✧</div><div class="jar">◉</div></div>
+            <div class="furnace"><div class="furnace-top"></div><div class="furnace-body"><div class="fire-core"></div><div class="fire-line"></div><div class="furnace-slot"></div></div><div class="furnace-foot"></div></div>
+            <div class="anvil"><div class="anvil-horn"></div><div class="anvil-top"></div><div class="anvil-neck"></div><div class="anvil-base"></div></div>
+            <div class="sword-preview" id="swordPreview"><div class="blade"></div><div class="guard"></div><div class="grip"></div><div class="pommel"></div></div>
+            <div class="scene-label"><span class="label-line"></span><span id="sceneCaption">La forja aguarda tus manos</span></div>
+            <div class="scene-particles" id="particles"></div>
+          </div>
+          <div class="game-area" id="gameArea"></div>
+        </section>
+        <aside class="right-rail"><div class="rail-title">TU OBRA <span>✧</span></div><div class="weapon-card"><div class="weapon-art"><div class="mini-sword"><i></i><b></b><em></em></div><span class="art-glow"></span></div><div class="weapon-info"><div class="weapon-name" id="weaponName">Sin nombre todavía</div><div class="weapon-sub" id="weaponSub">Una historia por comenzar</div></div><div class="stats"><div><span>CALIDAD</span><b id="quality">—</b></div><div><span>PODER</span><b id="power">—</b></div></div><div class="rune-row" id="runeRow"><span class="rune-empty">Las runas aparecerán aquí</span></div></div>
+          <div class="tip-card"><span class="tip-star">✧</span><div class="eyebrow">UN CONSEJO</div><p id="tipText">No hay una forma perfecta. Solo la que decides darle.</p><div class="tip-by">EIRA <span>·</span> MAESTRA HERRERA</div></div>
+          <button class="reset-btn" id="resetBtn">↻ &nbsp; Comenzar de nuevo</button></aside>
+      </section>
+      <footer><span>✦ &nbsp; UN TALLER EN ALGÚN LUGAR DEL NORTE</span><span>HECHO CON CALMA &nbsp; · &nbsp; VERSIÓN 1.0</span></footer>
+    </main>
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
