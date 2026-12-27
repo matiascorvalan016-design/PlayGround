@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#101019" />
+  <title>ANIMA: Infinite Destinies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ANIMA inicio"><span class="brand-mark">A</span><span>ANIMA <i>INFINITE DESTINIES</i></span></a>
+      <div class="header-right"><span class="save-state"><b></b> Partida guardada</span><button id="newGame" class="icon-button" title="Nueva partida" aria-label="Nueva partida">↻</button></div>
+    </header>
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="profile-card">
+          <div class="avatar"><span id="avatarGlyph">✦</span><small id="avatarInitial">V</small></div>
+          <div><span class="eyebrow">PROTAGONISTA</span><h2 id="heroName">Viajero</h2><p id="heroOrigin">Sin destino escrito</p></div>
+          <button class="edit-button" id="editCharacter" aria-label="Editar personaje">✎</button>
+        </div>
+        <section class="side-section"><div class="section-heading"><span>ESTADO</span><span class="tiny-live">EN CURSO</span></div>
+          <div class="stat-line"><span>Salud</span><strong id="healthText">100 / 100</strong></div><div class="meter"><i id="healthBar"></i></div>
+          <div class="stat-line"><span>Energía</span><strong id="energyText">70 / 70</strong></div><div class="meter energy"><i id="energyBar"></i></div>
+          <div class="stat-line muted-line"><span>Monedas</span><strong id="goldText">120 ◈</strong></div>
+        </section>
+        <section class="side-section attributes"><div class="section-heading"><span>ATRIBUTOS</span><span class="hint">D20 + atributo</span></div><div class="attribute-grid" id="attributes"></div></section>
+        <section class="side-section power-box"><div class="section-heading"><span>DON</span><span id="rarity" class="rarity">—</span></div><h3 id="powerName">Aún por descubrir</h3><p id="powerDesc">El azar aguarda al otro lado.</p><div class="power-foot"><span>Control</span><strong id="controlText">—</strong></div></section>
+        <button class="seed-button" id="seedButton"><span>SEMILLA DEL MUNDO</span><strong id="seedText">—</strong><span class="copy-hint">Copiar ↗</span></button>
+      </aside>
+
+      <section class="story-panel">
+        <div class="scene" id="scene"><div class="scene-glow"></div><div class="scene-lines"></div><div class="scene-sigil">✧</div><div class="scene-caption"><span id="sceneTag">PRÓLOGO</span><span class="scene-divider"></span><span id="scenePlace">—</span></div><div class="scene-weather">☾ &nbsp; <span id="weather">NOCHE CLARA</span></div></div>
+        <div class="story-content">
+          <div class="chapter-line"><span id="chapterNumber">CAPÍTULO 01</span><span id="dateText">Día 1 · 07:30</span></div>
+          <div id="storyLog" class="story-log" aria-live="polite"></div>
+          <div id="rollResult" class="roll-result hidden"></div>
+          <div class="composer"><div class="composer-label"><span>¿QUÉ HACES?</span><span>Escribe libremente · <kbd>↵</kbd> enviar</span></div><form id="actionForm"><textarea id="actionInput" rows="2" placeholder="Describe cualquier acción, diálogo o plan…" maxlength="500" aria-label="Tu acción"></textarea><button type="submit" class="send-button" aria-label="Enviar acción">➤</button></form><div class="suggestions"><span>IDEAS</span><button type="button" data-action="Observo el lugar con atención y busco pistas">Observar alrededor</button><button type="button" data-action="Pregunto a la persona cercana qué está ocurriendo">Hablar con alguien</button><button type="button" data-action="Me tomo un momento para pensar y recuperar energía">Tomar un respiro</button></div></div>
+        </div>
+      </section>
+
+      <aside class="rightbar"><div class="right-heading"><div><span class="eyebrow">TU HISTORIA</span><h2>El mundo sigue</h2></div><span class="pulse-dot"></span></div>
+        <div class="location-card"><div class="location-art"><span>✧</span><small id="locationIcon">✦</small></div><div class="location-info"><span>UBICACIÓN ACTUAL</span><h3 id="locationName">—</h3><p id="locationDetail">—</p></div></div>
+        <div class="right-block"><div class="section-heading"><span>HILOS DEL DESTINO</span><span class="count" id="memoryCount">0</span></div><div id="memoryList" class="memory-list"><p class="empty-memory">Tus decisiones dejarán huella aquí.</p></div></div>
+        <div class="right-block world-note"><div class="section-heading"><span>UN MUNDO PROPIO</span><span class="sparkle">✦</span></div><p id="worldBlurb">Cada semilla abre un universo que nunca ha existido antes.</p><div class="world-facts"><div><span>ERA</span><strong id="eraFact">—</strong></div><div><span>TENSIÓN</span><strong id="tensionFact">—</strong></div></div></div>
+        <div class="right-actions"><button id="journalButton">▤ &nbsp; Diario <span>›</span></button><button id="exportButton">⇩ &nbsp; Exportar partida <span>›</span></button><button id="importButton">⇧ &nbsp; Importar partida <span>›</span><input id="importFile" type="file" accept="application/json" hidden /></button></div>
+        <div class="footer-note"><span>✧</span> No existe un destino obligatorio.<br /><b>Tú decides qué lugar ocupar.</b></div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="startDialog" class="modal"><form id="startForm" method="dialog"><div class="modal-top"><span class="brand-mark">A</span><span>UNA VIDA ENTRE INFINITAS</span></div><h1>¿Quién serás<br /><em>en este mundo?</em></h1><p class="modal-copy">Cada partida comienza con un universo, una historia y un don irrepetibles.</p><label>Tu nombre<input id="nameInput" maxlength="28" placeholder="Cómo te llaman…" /></label><div class="form-row"><label>Edad<input id="ageInput" type="number" value="22" min="18" max="120" /></label><label>Origen<select id="originInput"><option>Estudiante recién llegado</option><option>Heredero de una casa caída</option><option>Aventurero sin gremio</option><option>Comerciante de frontera</option><option>Soldado de la guarnición</option><option>Forastero invocado</option><option>Habitante de una ciudad moderna</option><option>Elegido al azar</option></select></label></div><label>Una pincelada de personalidad <span class="optional">opcional</span><input id="personalityInput" maxlength="80" placeholder="Curioso, reservado, audaz…" /></label><button class="primary-button" type="submit">GENERAR MI DESTINO <span>↗</span></button><button class="restore-button" type="button" id="continueButton">Continuar partida guardada</button><p class="adult-note">Todos los personajes románticos generados son adultos. El romance es opcional.</p></form></dialog>
+  <dialog id="journalDialog" class="modal journal-modal"><div class="journal-head"><div><span class="eyebrow">MEMORIA PERSISTENTE</span><h2>Diario de viaje</h2></div><button class="close-button" data-close="journalDialog">×</button></div><div id="journalBody"></div></dialog>
+  <dialog id="editDialog" class="modal"><form id="editForm" method="dialog"><div class="journal-head"><div><span class="eyebrow">IDENTIDAD</span><h2>Tu personaje</h2></div><button type="button" class="close-button" data-close="editDialog">×</button></div><label>Nombre<input id="editName" maxlength="28" /></label><label>Personalidad<input id="editPersonality" maxlength="80" /></label><button class="primary-button" type="submit">GUARDAR CAMBIOS</button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
