@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ANIMA: Infinite Destinies</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div class="noise"></div>
+  <section id="creation" class="screen active">
+    <aside class="brand-panel">
+      <div class="brand-mark"><span>ANIMA</span><small>INFINITE DESTINIES</small></div>
+      <div class="world-orbit"><div class="planet"><i></i></div><span class="orbit-ring r1"></span><span class="orbit-ring r2"></span></div>
+      <div class="seed-box"><span>SEMILLA DEL UNIVERSO</span><strong id="seedDisplay">A7-93K-OMEGA</strong></div>
+    </aside>
+    <main class="creation-panel">
+      <header><div><small>CONFIGURACIÓN</small><h1>CREACIÓN DEL DESTINO</h1></div><button class="icon-btn" id="randomAll">✦ <span>Aleatorio</span></button></header>
+      <div class="stepper"><button class="active">01 <span>Origen</span></button><div></div><button>02 <span>Poder</span></button><div></div><button>03 <span>Mundo</span></button></div>
+      <div class="form-grid">
+        <label>Nombre<div class="input-wrap"><input id="name" value="Kael" maxlength="24"><span>人</span></div></label>
+        <label>Edad<select id="age"><option>18 años</option><option>20 años</option><option>22 años</option><option>25 años</option><option>16 años</option></select></label>
+        <label>Género<div class="segment" id="gender"><button class="active">Masculino</button><button>Femenino</button><button>Otro</button></div></label>
+        <label>Origen<select id="origin"><option>Aunque plebeyo</option><option>Príncipe heredero</option><option>Héroe invocado</option><option>Estudiante transferido</option><option>Huérfano de guerra</option></select></label>
+        <label class="wide">Personalidad<textarea id="personality" rows="2">Valiente, curioso y protector con los que no pueden defenderse.</textarea></label>
+        <label>Preferencias románticas<select id="romancePref"><option>Variadas</option><option>Valientes</option><option>Pacientes</option><option>Rebeldes</option><option>Sabias</option></select></label>
+        <label>Dificultad<select id="difficulty"><option>Aventura</option><option>Historia</option><option>D20</option><option>Realista</option><option>Hardcore</option></select></label>
+      </div>
+      <div class="power-card" id="powerCard"><div class="power-gem">◆</div><div><small>PODER INICIAL <b id="rarity">ÉPICO</b></small><h2 id="powerName">Juramento del Eclipse</h2><p id="powerDesc">Manipula las sombras para sellar armas, crear guardias vivientes y abrir puertas en la penumbra.</p></div><button id="rerollPower">↻</button></div>
+      <footer><button class="text-btn" id="loadGame">Cargar partida</button><button class="primary" id="begin">FORJAR DESTINO <span>→</span></button></footer>
+    </main>
+  </section>
+
+  <section id="game" class="screen">
+    <header class="game-top"><div class="mini-brand">ANIMA <b>∞</b></div><div class="location"><small id="worldLabel">MUNDO A7-93K</small><strong id="placeLabel">Academia Lúmina</strong></div><div class="top-stats"><span>◷ <b id="clock">08:30</b></span><span>◒ <b id="dateLabel">DÍA 1 · PRIMAVERA</b></span><span>◈ <b id="goldLabel">120</b></span></div><button class="pause" id="saveBtn">▣</button></header>
+    <aside class="rail" id="rail"><button class="active" data-view="story">⌂<span>HISTORIA</span></button><button data-view="map">◇<span>MAPA</span></button><button data-view="inventory">◈<span>INVENTARIO</span></button><button data-view="relations">♡<span>RELACIONES</span></button><button data-view="profile">人<span>PERFIL</span></button></aside>
+    <main class="game-main">
+      <div id="storyView" class="view active">
+        <section class="scene"><div class="scene-art" id="sceneArt"><div class="sun"></div><div class="academy"></div><div class="character"><div class="hair"></div><div class="face"><i></i></div><div class="body"></div></div></div>
+          <div class="scene-meta"><span id="chapterLabel">PRÓLOGO · EL DESPERTAR</span><span id="turnLabel">TURNO 1</span></div>
+        </section>
+        <section class="dialogue"><div class="speaker" id="speaker">Lira Valemont</div><p id="narration">El amanecer tiñe de plata las torres de la Academia Lúmina. Ante ti, una estudiante de mirada firme sostiene una carta sellada con el emblema de los Nueve Círculos.</p><div class="dialogue-line" id="dialogueLine">“Tú eres Kael. El poder que despertaste esta noche… no debería existir.”</div></section>
+        <div class="action-zone"><div class="suggestions" id="suggestions"><button>Presentarte</button><button>Preguntar por la carta</button><button>Examinar mi poder</button></div><form id="actionForm"><div class="input-wrap"><input id="actionInput" placeholder="Escribe cualquier acción..." autocomplete="off"><button type="submit">↗</button></div></form></div>
+      </div>
+      <div id="otherView" class="view"><div id="viewContent"></div></div>
+    </main>
+    <aside class="status-panel"><div class="avatar"><div class="portrait"><div class="hair"></div><div class="face"></div></div><span>NIVEL 1</span></div><h3 id="statusName">Kael</h3><p id="statusPower">Juramento del Eclipse</p><div class="bars"><div><span>Vida</span><b id="hpText">100/100</b><i><em id="hpBar"></em></i></div><div><span>Energía</span><b id="enText">80/80</b><i><em id="enBar" class="energy"></em></i></div><div><span>Resistencia</span><b>70/70</b><i><em style="width:100%"></em></i></div></div><div class="attributes"><h4>ATRIBUTOS</h4><div id="attributeGrid"></div></div><div class="reputation"><span>REPUTACIÓN</span><strong>Desconocido</strong></div></aside>
+  </section>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
